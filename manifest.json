@@ -1,0 +1,122 @@
+{
+  "id": "com.prismatic7.homebrew",
+  "name": "Homebrew",
+  "version": "0.4.1",
+  "description": "Drive Homebrew: outdated, search, info, install, upgrade, cleanup, doctor.",
+  "author": "Chris Wenn",
+  "icon": "\ud83c\udf7a",
+  "type": "extension",
+  "asyarSdk": "^4.20.0",
+  "background": {
+    "main": "dist/worker.js"
+  },
+  "permissions": [
+    "shell:spawn"
+  ],
+  "commands": [
+    {
+      "id": "outdated",
+      "name": "Homebrew \u00b7 Outdated",
+      "description": "List formulae and casks with newer versions available",
+      "icon": "\u2b06\ufe0f",
+      "mode": "background"
+    },
+    {
+      "id": "search",
+      "name": "Homebrew \u00b7 Search",
+      "description": "Search formulae and casks",
+      "icon": "\ud83d\udd0d",
+      "mode": "background",
+      "arguments": [
+        {
+          "name": "query",
+          "type": "text",
+          "placeholder": "name or keyword",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "info",
+      "name": "Homebrew \u00b7 Info",
+      "description": "Show details for a formula or cask",
+      "icon": "\u2139\ufe0f",
+      "mode": "background",
+      "arguments": [
+        {
+          "name": "formula",
+          "type": "text",
+          "placeholder": "formula or cask",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "name": "Homebrew \u00b7 Install",
+      "description": "Install a formula or cask",
+      "icon": "\ud83d\udce6",
+      "mode": "background",
+      "arguments": [
+        {
+          "name": "formula",
+          "type": "text",
+          "placeholder": "formula or cask",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "upgrade",
+      "name": "Homebrew \u00b7 Upgrade One",
+      "description": "Upgrade a single formula or cask",
+      "icon": "\ud83d\udd27",
+      "mode": "background",
+      "arguments": [
+        {
+          "name": "formula",
+          "type": "text",
+          "placeholder": "formula or cask",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "upgrade-all",
+      "name": "Homebrew \u00b7 Upgrade All",
+      "description": "brew upgrade \u2014 everything that is outdated",
+      "icon": "\ud83d\ude80",
+      "mode": "background"
+    },
+    {
+      "id": "cleanup",
+      "name": "Homebrew \u00b7 Cleanup",
+      "description": "Remove stale downloads and old versions",
+      "icon": "\ud83e\uddf9",
+      "mode": "background"
+    },
+    {
+      "id": "doctor",
+      "name": "Homebrew \u00b7 Doctor",
+      "description": "Check the Homebrew installation for problems",
+      "icon": "\ud83e\ude7a",
+      "mode": "background"
+    },
+    {
+      "id": "services",
+      "name": "Homebrew \u00b7 Services",
+      "description": "List brew services and their state",
+      "icon": "\u2699\ufe0f",
+      "mode": "background"
+    }
+  ],
+  "category": "developer-tools",
+  "permissionArgs": {
+    "shell:spawn": [
+      "sh",
+      "brew",
+      "tw",
+      "pbcopy"
+    ]
+  }
+}
